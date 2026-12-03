@@ -8110,12 +8110,18 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 });
 </script>
+<!-- ══ changelog (มีอะไรใหม่) — เพิ่มรายการบนสุดทุกครั้งที่ deploy ของที่ผู้ใช้เห็น · v = เลขที่ deploy นั้นจะได้ (version.json + 1) · แก้ภายใน/เทสต์ไม่ต้องใส่ · e = emoji ไอคอน · admin:true = เห็นเฉพาะผู้ดูแล · ดู ~/dev/tools/buildstamp/README.md ══ -->
+<script>/*CHANGELOG*/window.APP_CHANGELOG = {since: 6, list: [
+  {"v": 7, "date": "2026-12-03", "items": [{"t": "แจ้งเมื่อมีเวอร์ชันใหม่ + ประวัติการอัปเดต", "d": "มีของใหม่จะขึ้นแถบให้แตะอัปเดต · แตะบรรทัดเวอร์ชัน (vN · อัปเดต …) เพื่อดูย้อนหลัง", "e": "✨"}]},
+  {"v": 6, "date": "2026-10-09", "items": [{"t": "หน้าตาใหม่: ไอคอนแบบนูน", "e": "🎨"}]}
+]};
+/*CHANGELOG-END*/</script>
 <!-- ══ build stamp ══════════════════════════════════════════════════════════
      แสดง "เวอร์ชัน + วันอัปเดตล่าสุด" ท้ายหน้า (หรือที่ element ซึ่งมี data-build)
      และคอยเช็คว่ามีรุ่นใหม่บนเซิร์ฟเวอร์ไหม → ขึ้นปุ่มให้โหลดใหม่
      บรรทัด window.APP_BUILD ถูกเขียนทับอัตโนมัติตอน deploy โดย
      ~/dev/tools/buildstamp/stamp.sh — อย่าแก้เลขด้วยมือ                       -->
-<script>/*BUILDSTAMP*/window.APP_BUILD={app:"portfolio",v:6,date:"2026-10-09",hash:"57d1716",lang:"th"};/*BUILDSTAMP-END*/</script>
+<script>/*BUILDSTAMP*/window.APP_BUILD={app:"portfolio",v:7,date:"2026-12-03",hash:"fbd0a7d",lang:"th"};/*BUILDSTAMP-END*/</script>
 <style>
 .bstamp{font:500 11.5px/1.55 system-ui,-apple-system,"Sarabun",sans-serif;letter-spacing:.2px;
   opacity:.42;cursor:pointer;-webkit-user-select:none;user-select:none;display:inline-block;
@@ -8133,7 +8139,228 @@ window.addEventListener('DOMContentLoaded', () => {
 .bstamp-pill button{font:inherit;cursor:pointer;border-radius:999px;border:0;padding:6px 13px;
   background:#22c55e;color:#04220f;font-weight:700;white-space:nowrap}
 .bstamp-pill .bstamp-x{background:transparent;color:#fff;opacity:.6;padding:6px 9px;font-size:15px;line-height:1}
+/* ── มีอะไรใหม่ (เปิดเมื่อแอพประกาศ window.APP_CHANGELOG) — ใช้ฟอนต์ของแอพ, สีตามพื้นหลังแอพ ── */
+.wn-root{--wn-bg:#fff;--wn-bg2:#f2f4f8;--wn-tx:#141a22;--wn-tx2:#5b6675;--wn-line:#dde3ea;--wn-acc:#2f7cf6;--wn-acc-tx:#fff;
+  font-family:inherit;color:var(--wn-tx);-webkit-text-size-adjust:100%}
+.wn-root.wn-dark{--wn-bg:#151b23;--wn-bg2:#1d2530;--wn-tx:#e8eef5;--wn-tx2:#93a2b4;--wn-line:#2b3644}
+.wn-root *{box-sizing:border-box}
+.wn-bar{position:fixed;left:12px;right:12px;bottom:calc(16px + var(--nh,0px) + var(--sb,0px) + env(safe-area-inset-bottom));
+  z-index:2147483000;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;
+  background:var(--wn-bg);border:1.5px solid var(--wn-acc);box-shadow:0 10px 30px rgba(0,0,0,.35);animation:wnIn .22s ease}
+.wn-bar.wn-hide{display:none}
+@keyframes wnIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wn-ic{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;
+  background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),var(--wn-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.wn-ic.sm{width:36px;height:36px;font-size:19px;border-radius:10px}
+.wn-ic.soft{background:var(--wn-bg2);box-shadow:none;border:1px solid var(--wn-line)}
+.wn-bt{flex:1;min-width:0}.wn-bt b{display:block;font-size:14px}.wn-bt span{display:block;color:var(--wn-tx2);font-size:12px;line-height:1.4}
+.wn-go{flex:none;font:inherit;background:var(--wn-acc);color:var(--wn-acc-tx);border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:800;font-size:14px;cursor:pointer}
+.wn-x{flex:none;font:inherit;width:34px;height:44px;background:none;border:0;color:var(--wn-tx2);font-size:18px;padding:0;cursor:pointer}
+.wn-sheet{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.wn-card{background:var(--wn-bg);border:1px solid var(--wn-line);border-radius:22px 22px 0 0;width:100%;max-width:480px;max-height:88vh;overflow:auto;
+  padding:10px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px;
+  font-size:15px;line-height:1.5;text-align:left;animation:wnUp .24s ease}
+@keyframes wnUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:601px){.wn-sheet{align-items:center;padding:20px}.wn-card{border-radius:18px;padding-bottom:22px}}
+.wn-grab{width:40px;height:5px;border-radius:3px;background:var(--wn-line);align-self:center;flex:none}
+.wn-head{display:flex;align-items:center;gap:12px}.wn-head h2{margin:0;font-size:20px;font-weight:800;line-height:1.3;color:var(--wn-tx)}
+.wn-sub{color:var(--wn-tx2);font-size:13px}
+.wn-close{margin-left:auto;align-self:flex-start;width:36px;height:36px;border-radius:50%;border:1px solid var(--wn-line);background:var(--wn-bg2);color:var(--wn-tx2);font:inherit;font-size:16px;flex:none;cursor:pointer}
+.wn-ver{display:flex;align-items:center;gap:8px;color:var(--wn-tx2);font-size:12px;font-weight:700;padding:4px 2px 0}
+.wn-list{display:flex;flex-direction:column;gap:8px}
+.wn-item{display:flex;align-items:center;gap:12px;background:var(--wn-bg2);border:1px solid var(--wn-line);border-radius:14px;padding:11px 12px}
+.wn-item.adm{border-style:dashed}
+.wn-item b{display:block;font-size:14px;line-height:1.35}.wn-item span.d{display:block;color:var(--wn-tx2);font-size:12px;line-height:1.4;margin-top:2px}
+.wn-tag{border-radius:6px;padding:1px 8px;font-size:11px;font-weight:700;background:rgba(255,123,59,.16);color:#e2662a}
+.wn-tag.new{background:rgba(34,197,94,.16);color:#16a34a}
+.wn-more{color:var(--wn-tx2);font-size:12px;text-align:center}
+.wn-ok{font:inherit;background:var(--wn-acc);color:var(--wn-acc-tx);border:0;border-radius:12px;min-height:48px;font-weight:800;font-size:16px;cursor:pointer;width:100%}
+.wn-link{font:inherit;align-self:center;background:none;border:0;color:var(--wn-acc);font-weight:700;font-size:13px;padding:6px 10px;cursor:pointer}
+.wn-now{display:flex;align-items:center;gap:12px;background:var(--wn-bg2);border:1px solid var(--wn-line);border-radius:14px;padding:12px}
+.wn-now button{flex:none;font:inherit;background:none;border:1px solid var(--wn-line);color:var(--wn-acc);border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;font-size:12px;cursor:pointer}
+.wn-now button.go{background:var(--wn-acc);color:var(--wn-acc-tx);border-color:var(--wn-acc)}
+.wn-hist{background:var(--wn-bg2);border:1px solid var(--wn-line);border-radius:14px;padding:2px 14px}
+.wn-hist .wh{padding:11px 0;border-bottom:1px solid var(--wn-line)}.wn-hist .wh:last-child{border-bottom:0}
+.wn-hist .wh-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wn-hist .wh-h b{font-size:14px}.wn-hist .wh-h small{color:var(--wn-tx2);font-size:12px}
+.wn-hist ul{margin:5px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
 </style>
+<script>
+/* ── มีอะไรใหม่ / แถบมีเวอร์ชันใหม่ / ประวัติการอัปเดต ─────────────────────────────
+   เปิดเมื่อแอพประกาศ window.APP_CHANGELOG = {since:N, list:[{v,date,items:[{t,d,e,admin}]}]}
+   (ใหม่สุดบนสุด · v = เลขที่ deploy นั้นได้ · e = emoji ไอคอน · admin:true = เห็นเฉพาะผู้ดูแล)
+   since = เลขก่อนติดตั้งระบบนี้ → เครื่องที่ไม่เคยเห็น ได้การ์ดเฉพาะของหลังจากนั้น
+   ตัวเลือกจากแอพ window.APP_WN = {ready(), isAdmin(), user(), busy(), accent}  — ไม่ตั้ง = ค่าปกติ
+   ready() = พร้อมโชว์ (เช่น ล็อกอินแล้ว รู้สิทธิ์แล้ว) · user() = แยกความจำต่อคนบนเครื่องที่ใช้ร่วมกัน
+   ไม่มี APP_CHANGELOG = ไม่ทำอะไร ใช้ปุ่มลอยแบบเดิม */
+(function(){
+  var B = window.APP_BUILD || {};
+  var TH = (B.lang || document.documentElement.lang || '').slice(0,2) === 'th';
+  var T = TH ? {
+      neu:'มีเวอร์ชันใหม่ (v', safe:'แตะอัปเดตเพื่อใช้ของใหม่ — ข้อมูลที่บันทึกไว้ไม่หาย', go:'อัปเดต', going:'กำลังโหลด…', later:'ไว้ทีหลัง',
+      wn:'มีอะไรใหม่', since:'มีอะไรใหม่ ตั้งแต่ครั้งก่อน', vers:' เวอร์ชัน', ver:'เวอร์ชัน ', ok:'รับทราบ', all:'ดูประวัติการอัปเดตทั้งหมด',
+      more:function(n){ return 'และอีก '+n+' รายการ — ดูได้ในประวัติการอัปเดต'; }, adm:'เฉพาะผู้ดูแล', admNote:'กรอบเส้นประ = เฉพาะผู้ดูแล',
+      hist:'ประวัติการอัปเดต', histSub:'เฉพาะสิ่งที่ผู้ใช้เห็นได้', using:'เวอร์ชันที่ใช้อยู่ v', upd:'อัปเดต ', chk:'ตรวจหารุ่นใหม่',
+      chking:'กำลังตรวจ…', latest:'ล่าสุดแล้ว ✓', offline:'ตรวจไม่ได้ (ออฟไลน์?)', newv:'มีเวอร์ชันใหม่ v', isNew:'ใหม่', none:'ยังไม่มีรายการ', close:'ปิด',
+      M:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], be:543 } : {
+      neu:'New version (v', safe:'Tap Update to get the new version — your saved data stays.', go:'Update', going:'Loading…', later:'Later',
+      wn:"What's new", since:"What's new since last time", vers:' versions', ver:'Version ', ok:'Got it', all:'See all updates',
+      more:function(n){ return 'and '+n+' more — see all updates'; }, adm:'Admins only', admNote:'Dashed = admins only',
+      hist:'Update history', histSub:'Changes you can see in the app', using:'You are on v', upd:'updated ', chk:'Check for updates',
+      chking:'Checking…', latest:'Up to date ✓', offline:"Couldn't check (offline?)", newv:'New version v', isNew:'New', none:'Nothing yet', close:'Close',
+      M:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], be:0 };
+  var MAX = 5, NEW_DAYS = 7;
+  function C(){ return window.APP_CHANGELOG || null; }
+  function hook(n, d){ try{ var h = window.APP_WN || {}; return typeof h[n] === 'function' ? h[n]() : d; }catch(e){ return d; } }
+  function on(){ return !!C() && typeof window.onAppUpdate !== 'function'; }
+  function curV(){ return +B.v || 0; }   // อ่านสด (B คือ window.APP_BUILD ตัวเดียวกัน)
+  function esc(x){ return String(x == null ? '' : x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fdate(ds){ var d = new Date(ds + 'T00:00:00'); return isNaN(d) ? ds : d.getDate() + ' ' + T.M[d.getMonth()] + ' ' + (d.getFullYear() + T.be); }
+  function key(){ var u = hook('user', ''); return 'wn_seen_' + (B.app || 'app') + (u ? '_' + String(u).toLowerCase() : ''); }
+  function seen(){ var n = parseInt(localStorage.getItem(key()), 10); if (!isNaN(n)) return n; var c = C(); return c && c.since != null ? +c.since : curV(); }
+  function mark(v){ try{ localStorage.setItem(key(), String(Math.max(v, seen()))); }catch(e){} }
+  function groups(after){
+    var c = C(), adm = !!hook('isAdmin', false), out = [];
+    ((c && c.list) || []).forEach(function(g){
+      if (!(g.v > after && g.v <= curV())) return;
+      var it = (g.items || []).filter(function(i){ return !i.admin || adm; });
+      if (it.length) out.push({v:g.v, date:g.date, items:it});
+    });
+    return out.sort(function(a,b){ return b.v - a.v; });
+  }
+  function busy(){
+    var a = document.activeElement;
+    if (a && a.matches && a.matches('input,textarea,select,[contenteditable="true"],[contenteditable=""]')) return true;
+    if (document.querySelector('.wn-sheet')) return true;
+    if (document.querySelector('dialog[open]')) return true;
+    var m = document.querySelectorAll('[aria-modal="true"]');
+    for (var i = 0; i < m.length; i++){ if (m[i].offsetParent !== null || m[i].getClientRects().length) return true; }
+    return !!hook('busy', false);
+  }
+  function rootEl(cls){
+    var el = document.createElement('div'); el.className = 'wn-root ' + cls;
+    // สีตามพื้นหลังของแอพ: พื้นมืด → การ์ดมืด
+    var bg = getComputedStyle(document.body).backgroundColor, m = /rgba?\(([^)]+)\)/.exec(bg || '');
+    if (!m || (m[1].split(',')[3] !== undefined && +m[1].split(',')[3] === 0)) { bg = getComputedStyle(document.documentElement).backgroundColor; m = /rgba?\(([^)]+)\)/.exec(bg || ''); }
+    var dark = false;
+    if (m){ var p = m[1].split(',').map(Number); if (p[3] === undefined || p[3] > 0) dark = (0.2126*p[0] + 0.7152*p[1] + 0.0722*p[2]) / 255 < 0.45; }
+    if (dark) el.classList.add('wn-dark');
+    var acc = (window.APP_WN || {}).accent;
+    if (acc){
+      el.style.setProperty('--wn-acc', acc);
+      // ตัวหนังสือบนปุ่มสีหลัก: สีหลักสว่าง (เช่น เขียวมิ้นต์) → ตัวหนังสือเข้ม
+      var t = (window.APP_WN || {}).accentText, h = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(acc).trim());
+      if (!t && h){ var x = h[1].length === 3 ? h[1].replace(/./g, '$&$&') : h[1];
+        var L = (0.2126*parseInt(x.slice(0,2),16) + 0.7152*parseInt(x.slice(2,4),16) + 0.0722*parseInt(x.slice(4,6),16)) / 255;
+        t = L > 0.6 ? '#06121f' : '#fff'; }
+      if (t) el.style.setProperty('--wn-acc-tx', t);
+    }
+    try { el.style.fontFamily = getComputedStyle(document.body).fontFamily; } catch(e){}
+    return el;
+  }
+  function ic(e, cls){ return '<span class="wn-ic ' + (cls || 'sm') + '" aria-hidden="true">' + esc(e || '✨') + '</span>'; }
+
+  /* ── การ์ด / ประวัติ ── */
+  function open(mode, gs){
+    close(true);
+    var el = rootEl('wn-sheet'); el.setAttribute('data-mode', mode);
+    var body = '';
+    if (mode === 'new'){
+      var all = []; gs.forEach(function(g){ g.items.forEach(function(i){ all.push({g:g, i:i}); }); });
+      var show = all.slice(0, MAX), more = all.length - show.length, many = gs.length > 1, last = null, list = '';
+      var first = gs[gs.length - 1].date, lastD = gs[0].date;
+      var head = many ? '<h2 id="wn-h">' + T.since + '</h2><div class="wn-sub">' + gs.length + T.vers + ' · ' + (first === lastD ? fdate(lastD) : fdate(first) + ' – ' + fdate(lastD)) + '</div>'
+                      : '<h2 id="wn-h">' + T.wn + '</h2><div class="wn-sub">' + T.ver + gs[0].v + ' · ' + fdate(gs[0].date) + '</div>';
+      show.forEach(function(x){
+        if (many && x.g.v !== last){ last = x.g.v; var onlyAdm = x.g.items.every(function(i){ return i.admin; });
+          list += '<div class="wn-ver">v' + x.g.v + ' · ' + fdate(x.g.date) + (onlyAdm ? ' <span class="wn-tag">' + T.adm + '</span>' : '') + '</div>'; }
+        list += '<div class="wn-item' + (x.i.admin ? ' adm' : '') + '">' + ic(x.i.e, 'sm soft') + '<span class="wn-bt"><b>' + esc(x.i.t) + '</b>' + (x.i.d ? '<span class="d">' + esc(x.i.d) + '</span>' : '') + '</span></div>';
+      });
+      body = '<div class="wn-head">' + ic('✨', '') + '<div>' + head + '</div></div><div class="wn-list">' + list + '</div>'
+        + (more > 0 ? '<div class="wn-more">' + T.more(more) + '</div>' : '')
+        + (all.some(function(x){ return x.i.admin; }) ? '<div class="wn-more">' + T.admNote + '</div>' : '')
+        + '<button type="button" class="wn-ok" data-a="ok">' + T.ok + '</button><button type="button" class="wn-link" data-a="hist">' + T.all + '</button>';
+    } else {
+      var hs = groups(-1), fresh = hs.length && (Date.now() - new Date(hs[0].date + 'T00:00:00').getTime()) < NEW_DAYS * 864e5;
+      body = '<div class="wn-head">' + ic('🕘', '') + '<div><h2 id="wn-h">' + T.hist + '</h2><div class="wn-sub">' + T.histSub + '</div></div>'
+        + '<button type="button" class="wn-close" data-a="close" aria-label="' + T.close + '">✕</button></div>'
+        + '<div class="wn-now">' + ic('✓', 'sm') + '<span class="wn-bt"><b>' + T.using + curV() + '</b><span>' + T.upd + (B.date ? fdate(B.date) : '—') + '</span></span>'
+        + '<button type="button" data-a="check">' + T.chk + '</button></div>'
+        + '<div class="wn-hist">' + (hs.map(function(g, k){
+            var onlyAdm = g.items.every(function(i){ return i.admin; });
+            return '<div class="wh"><div class="wh-h"><b>v' + g.v + '</b><small>' + fdate(g.date) + '</small>' + (k === 0 && fresh ? '<span class="wn-tag new">' + T.isNew + '</span>' : '')
+              + (onlyAdm ? '<span class="wn-tag">' + T.adm + '</span>' : '') + '</div><ul>'
+              + g.items.map(function(i){ return '<li>' + esc(i.t) + (i.admin && !onlyAdm ? ' <span class="wn-tag">' + T.adm + '</span>' : '') + '</li>'; }).join('') + '</ul></div>';
+          }).join('') || '<div class="wh"><small>' + T.none + '</small></div>') + '</div>';
+    }
+    el.innerHTML = '<div class="wn-card" role="dialog" aria-modal="true" aria-labelledby="wn-h"><div class="wn-grab" aria-hidden="true"></div>' + body + '</div>';
+    el.addEventListener('click', function(ev){
+      if (ev.target === el) return close();
+      var a = ev.target.closest && ev.target.closest('[data-a]'); if (!a) return;
+      var k = a.getAttribute('data-a');
+      if (k === 'ok' || k === 'close') close();
+      else if (k === 'hist'){ close(); open('history'); }
+      else if (k === 'check') checkNow(a);
+      else if (k === 'reload') (window.__buildReload || function(){ location.reload(); })();
+    });
+    el.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') close(); });
+    document.body.appendChild(el);
+    var f = el.querySelector('[data-a="ok"],[data-a="close"]'); if (f) try{ f.focus({preventScroll:true}); }catch(e){}
+    sync();
+  }
+  // ปิดด้วยวิธีไหนก็ได้ = อ่านแล้ว
+  function close(quiet){
+    var el = document.querySelector('.wn-sheet'); if (!el) return;
+    if (el.getAttribute('data-mode') === 'new') mark(curV());
+    el.remove(); if (!quiet) sync();
+  }
+  function checkNow(btn){
+    btn.disabled = true; btn.textContent = T.chking;
+    (window.__buildProbe ? window.__buildProbe() : Promise.reject()).then(function(j){
+      var box = btn.closest('.wn-now');
+      if (j && +j.v > curV()){
+        box.querySelector('b').textContent = T.newv + j.v; box.querySelector('.wn-bt span').textContent = T.safe;
+        btn.outerHTML = '<button type="button" class="go" data-a="reload">' + T.go + '</button>';
+      } else btn.textContent = j ? T.latest : T.offline;
+    }, function(){ btn.textContent = T.offline; });
+  }
+
+  /* ── แถบมีเวอร์ชันใหม่ ── */
+  var pendingV = 0, reloadFn = null;
+  function bar(v, reload){ pendingV = v; if (reload) reloadFn = reload; sync(); }
+  function sync(){
+    var el = document.querySelector('.wn-bar');
+    if (!pendingV || !hook('ready', true) || +sessionStorage.getItem('wn_later_' + B.app) === pendingV){ if (el) el.classList.add('wn-hide'); return; }
+    if (!el){
+      el = rootEl('wn-bar'); el.setAttribute('role', 'status');
+      el.innerHTML = ic('↻', '') + '<span class="wn-bt"><b></b><span>' + T.safe + '</span></span>'
+        + '<button type="button" class="wn-go">' + T.go + '</button><button type="button" class="wn-x" aria-label="' + T.later + '">✕</button>';
+      el.querySelector('.wn-go').onclick = function(){ this.textContent = T.going; (reloadFn || window.__buildReload || function(){ location.reload(); })(); };
+      el.querySelector('.wn-x').onclick = function(){ try{ sessionStorage.setItem('wn_later_' + B.app, String(pendingV)); }catch(e){} el.remove(); };
+      document.body.appendChild(el);
+    }
+    el.querySelector('b').textContent = T.neu + pendingV + ')';
+    el.classList.toggle('wn-hide', busy());
+  }
+
+  /* ── การ์ดอัตโนมัติ: รอจนแอพพร้อม + ผู้ใช้ไม่ได้กำลังพิมพ์ ── */
+  var done = false;
+  function tick(){
+    if (!on()) return;
+    if (document.querySelector('.wn-bar')) sync(); else if (pendingV) sync();
+    if (done || !hook('ready', true)) return;
+    if (navigator.webdriver && localStorage.getItem('wn_auto') !== '1') { done = true; return; }   // เบราว์เซอร์อัตโนมัติ (เทสต์) ไม่เด้งเอง
+    var gs = groups(seen());
+    if (!gs.length){ done = true; if (curV()) mark(curV()); return; }
+    if (busy()) return;
+    done = true; open('new', gs);
+  }
+  function startWn(){ if (!on()) return; setTimeout(tick, 1200); setInterval(tick, 1500);
+    document.addEventListener('focusin', function(){ setTimeout(sync, 0); }); document.addEventListener('focusout', function(){ setTimeout(sync, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWn); else startWn();
+  window.__wn = { on:on, bar:bar, history:function(){ open('history'); }, show:function(){ done = false; tick(); }, groups:groups, seen:seen, key:key };
+  window.__wnHistory = function(){ open('history'); };
+})();
+</script>
 <script>
 (function(){
   var B = window.APP_BUILD || {};
@@ -8164,7 +8391,12 @@ window.addEventListener('DOMContentLoaded', () => {
       b.className = 'bstamp';
       b.textContent = label();
       b.title = T.tip + (B.hash ? '  ·  ' + B.hash : '');
-      b.onclick = function(){ check(true); };
+      // แอพที่มีหน้า "ประวัติการอัปเดต" ของตัวเอง ตั้ง window.onBuildTap ได้ — ไม่ตั้ง = แตะแล้วเช็ครุ่นใหม่ตามเดิม
+      b.onclick = function(){
+        if (typeof window.onBuildTap === 'function') window.onBuildTap();
+        else if (window.__wn && window.__wn.on()) window.__wn.history();   // มี APP_CHANGELOG → เปิดประวัติการอัปเดต
+        else check(true);
+      };
       e.appendChild(b);
     }
   }
@@ -8214,7 +8446,13 @@ window.addEventListener('DOMContentLoaded', () => {
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){
         busy = false;
-        if (j && +j.v > +B.v) { offer(j.v); if (manual) flash(T.neu + j.v); }
+        if (j && +j.v > +B.v) {
+          // แอพที่วาดแถบแจ้งเตือนเอง ตั้ง window.onAppUpdate(v, reload) ได้ — ไม่ตั้ง = ปุ่มลอยแบบเดิม
+          if (typeof window.onAppUpdate === 'function') window.onAppUpdate(+j.v, reload);
+          else if (window.__wn && window.__wn.on()) window.__wn.bar(+j.v, reload);   // แถบ "มีเวอร์ชันใหม่"
+          else offer(j.v);
+          if (manual) flash(T.neu + j.v);
+        }
         else if (manual) flash(T.latest);
       })
       .catch(function(){ busy = false; if (manual) flash(label()); });
@@ -8227,6 +8465,11 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!document.hidden) check(false);
   });
   window.__buildCheck = check;   // เรียกเองได้จาก console เวลาไล่ปัญหา
+  window.__buildReload = reload; // ล้าง cache ของ service worker แล้วโหลดใหม่ (ใช้จากแถบแจ้งเตือนของแอพ)
+  window.__buildProbe = function(){   // อ่าน version.json บนเซิร์ฟเวอร์ (ใช้กับปุ่ม "ตรวจหารุ่นใหม่")
+    var url = new URL('version.json', location.href.split('#')[0]).href + '?t=' + Date.now();
+    return fetch(url, {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; });
+  };
 })();
 </script>
 <!-- ══ end build stamp ══ -->
