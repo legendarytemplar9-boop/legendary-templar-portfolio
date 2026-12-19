@@ -1679,6 +1679,35 @@
     renderDashboard();
     ok('renderDashboard rebuilds the tab bar', tabBtns().some(b => b.dataset.view === 'cat:fund / กองทุน'));
 
+    // ── fold (~/dev/tools/fold): chart cards + the app's own groups, one ย่อ/ขยายทั้งหมด bar ──
+    {
+      const prevNwOpen = JSON.parse(JSON.stringify(S.nwOpen || {}));
+      const wait = () => new Promise(r => setTimeout(r, 120));
+      switchView('networth'); await wait();
+      const nv = document.getElementById('nwView');
+      const heads = () => [...nv.querySelectorAll('.md-card > [data-fold-head]')];
+      const grps = () => [...nv.querySelectorAll('[data-groups="nw"] .nw-grp')];
+      const bar = nv.querySelector('.fold-bar');
+      ok('fold: net-worth chart cards get a fold head', heads().length >= 2, heads().length);
+      ok('fold: bar sits in the net-worth page, not hidden', !!bar && bar.closest('#nwView') === nv && getComputedStyle(bar).display !== 'none');
+      ok('fold: there are list groups to drive', grps().length >= 1, grps().length);
+      bar.querySelector('[data-fold-all="open"]').click(); await wait();
+      ok('fold: ขยายทั้งหมด opens chart cards and every list group',
+         heads().every(h => h.parentElement.dataset.fold === 'open') && grps().every(g => g.classList.contains('open')));
+      ok('fold: …through the app (S.nwOpen remembers them)', grps().every(g => S.nwOpen[g.dataset.key]));
+      bar.querySelector('[data-fold-all="close"]').click(); await wait();
+      ok('fold: ย่อทั้งหมด folds chart cards, canvas hidden',
+         heads().every(h => h.parentElement.dataset.fold === 'closed') && !nv.querySelector('#nwValueChart, canvas').getClientRects().length);
+      ok('fold: …and closes every list group', grps().every(g => !g.classList.contains('open')));
+      heads()[0].click(); await wait();
+      ok('fold: tap one card header → only it opens', heads()[0].parentElement.dataset.fold === 'open' && heads()[1].parentElement.dataset.fold === 'closed');
+      const chip = heads()[0].querySelector('.sort-bar button');
+      if (chip) { chip.click(); await wait(); ok('fold: a range chip inside the header does not fold the card', heads()[0].parentElement.dataset.fold === 'open'); }
+      bar.querySelector('[data-fold-all="open"]').click(); await wait();
+      S.nwOpen = prevNwOpen;
+      switchView('stocks');
+    }
+
     window.confirm = prevConfirm;
     S.registry = prevReg; S.assetReg = prevAsset; S.offline = prevOffline; S.kindRange = prevRange;
     S.view = prevView || 'stocks';

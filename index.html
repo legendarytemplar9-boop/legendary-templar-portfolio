@@ -8112,6 +8112,7 @@ window.addEventListener('DOMContentLoaded', () => {
 </script>
 <!-- ══ changelog (มีอะไรใหม่) — เพิ่มรายการบนสุดทุกครั้งที่ deploy ของที่ผู้ใช้เห็น · v = เลขที่ deploy นั้นจะได้ (version.json + 1) · แก้ภายใน/เทสต์ไม่ต้องใส่ · e = emoji ไอคอน · admin:true = เห็นเฉพาะผู้ดูแล · ดู ~/dev/tools/buildstamp/README.md ══ -->
 <script>/*CHANGELOG*/window.APP_CHANGELOG = {since: 6, list: [
+  {"v": 8, "date": "2026-12-19", "items": [{"t": "ย่อ / ขยายแต่ละหัวข้อ", "d": "แตะหัวการ์ดเพื่อย่อเหลือแค่หัวข้อ แตะอีกครั้งเพื่อขยาย · ด้านบนมีปุ่ม ย่อทั้งหมด / ขยายทั้งหมด · เครื่องนี้จำไว้ หน้าจอมือถือจึงไม่ยาวเกินไป", "e": "↕️"}]},
   {"v": 7, "date": "2026-12-03", "items": [{"t": "แจ้งเมื่อมีเวอร์ชันใหม่ + ประวัติการอัปเดต", "d": "มีของใหม่จะขึ้นแถบให้แตะอัปเดต · แตะบรรทัดเวอร์ชัน (vN · อัปเดต …) เพื่อดูย้อนหลัง", "e": "✨"}]},
   {"v": 6, "date": "2026-10-09", "items": [{"t": "หน้าตาใหม่: ไอคอนแบบนูน", "e": "🎨"}]}
 ]};
@@ -8121,7 +8122,7 @@ window.addEventListener('DOMContentLoaded', () => {
      และคอยเช็คว่ามีรุ่นใหม่บนเซิร์ฟเวอร์ไหม → ขึ้นปุ่มให้โหลดใหม่
      บรรทัด window.APP_BUILD ถูกเขียนทับอัตโนมัติตอน deploy โดย
      ~/dev/tools/buildstamp/stamp.sh — อย่าแก้เลขด้วยมือ                       -->
-<script>/*BUILDSTAMP*/window.APP_BUILD={app:"portfolio",v:7,date:"2026-12-03",hash:"fbd0a7d",lang:"th"};/*BUILDSTAMP-END*/</script>
+<script>/*BUILDSTAMP*/window.APP_BUILD={app:"portfolio",v:8,date:"2026-12-19",hash:"e384e67",lang:"th"};/*BUILDSTAMP-END*/</script>
 <style>
 .bstamp{font:500 11.5px/1.55 system-ui,-apple-system,"Sarabun",sans-serif;letter-spacing:.2px;
   opacity:.42;cursor:pointer;-webkit-user-select:none;user-select:none;display:inline-block;
@@ -8672,5 +8673,212 @@ window.IOT_RULES = [
 })();
 </script>
 <!-- iostiles:end -->
+<!-- fold:start -->
+<style id="fold-css">
+/* fold — tap a section header to fold it · bar ย่อทั้งหมด / ขยายทั้งหมด. Colours follow the app:
+   --fold-ink (chevron), --fold-bg (chevron disc), --fold-accent (bar text); apps/<slug>.css may set them. */
+[data-fold-head] { cursor: pointer; position: relative; padding-right: 36px !important; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+[data-fold-head]::after {
+  content: ''; position: absolute; right: 0; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%;
+  background: var(--fold-bg, rgba(127,127,127,.16)) no-repeat center / 12px 12px;
+  -webkit-mask: none; transition: transform .18s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.5 6 4l3.5 3.5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+[data-fold="closed"] > [data-fold-head]::after, [data-fold-head][data-fold="closed"]::after { transform: rotate(180deg); }
+[data-fold-hidden] { display: none !important; }
+[data-fold="closed"]:not([data-fold-head]) > :not([data-fold-head]) { display: none !important; }
+[data-fold="closed"] > [data-fold-head] { margin-bottom: 0 !important; border-bottom: 0 !important; }
+[data-fold-head]:focus-visible { outline: 2px solid var(--fold-accent, #2a7); outline-offset: 3px; border-radius: 6px; }
+.fold-bar { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.fold-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2;
+  color: var(--fold-accent, inherit); background: var(--fold-btn-bg, transparent); border: 1px solid var(--fold-line, rgba(127,127,127,.3));
+  border-radius: 999px; padding: 6px 12px 6px 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fold-ic { width: 20px; height: 20px; border-radius: 50%; flex: none; background: var(--fold-bg, rgba(127,127,127,.16)) no-repeat center / 10px 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.fold-ic.up { transform: rotate(180deg); }
+@media print { .fold-bar { display: none !important; } [data-fold-head]::after { display: none !important; } [data-fold="closed"] > * { display: revert !important; } }
+.fold-bar { --fold-accent: var(--c1); --fold-line: var(--border2); --fold-btn-bg: var(--bg2); margin: 0 0 12px; }
+.md-card[data-fold="closed"] > .md-card-head, .md-card[data-fold="closed"] > .md-card-t { margin-bottom: 0 !important; }
+#detailBody > .sec-title[data-fold-head]::after { width: 22px; height: 22px; }
+.md-card > .md-card-t[data-fold-head] { display: flex !important; width: 100%; box-sizing: border-box; }
+</style>
+<script id="fold-js">
+// Legendary Templar Portfolio: three dashboards (.main#dashboard / #nwView / #kindView) whose chart
+// cards (.md-card with .md-card-head or .md-card-t) fold, plus the stock detail sheet (#detailBody),
+// where each .sec-title folds what follows it. The app's own list groups (.nw-grp, ⊕/⊖ button) join
+// in: Collapse/Expand all also opens/closes them through the app's own group engine.
+window.FOLD_RULES = {
+  screens: '#dashboard, #nwView, #kindView, #detailBody',
+  cards: [{ sel: '.md-card', head: ':scope > .md-card-head, :scope > .md-card-t' }],
+  groups: '#detailBody > .sec-title',
+  count: function (sc) { return sc.querySelectorAll('[data-groups] .nw-grp').length; },
+  all: function (open, sc) {
+    if (typeof grpSetOpen !== 'function') return;
+    ['nw', 'st'].forEach(function (kind) {
+      var els = [].slice.call(sc.querySelectorAll('[data-groups="' + kind + '"] .nw-grp'));
+      if (!els.length) return;
+      els.forEach(function (el) { grpSetOpen(kind, el, open); });
+      if (kind === 'st' && open && typeof stRenderSparklines === 'function') stRenderSparklines(null);
+      if (typeof grpSyncBtn === 'function') grpSyncBtn(kind);
+    });
+    if (typeof saveLS === 'function') saveLS();
+  },
+  bar: null
+};
+window.FOLD_RULES.lang = window.FOLD_RULES.lang || 'th';
+/* fold runtime — tap a section header to fold it; "Collapse all / Expand all" (ย่อทั้งหมด / ขยายทั้งหมด)
+   on every screen; remembered per device. Same feature as EV Tracker v11 (js/fold.js), for every app.
+   window.FOLD_RULES (set by the app block):
+     screens : selector of the app's screens/views (default 'body' = one screen)
+     skey    : function(screenEl) → key for remembering (default: its id, else 'main')
+     cards   : [{ sel, head }]  sel = the section element; head = its header, a DIRECT child
+               (default ':scope > :first-child'). <details> sections fold natively (head ignored).
+     groups  : selector of list headings that fold every sibling after them up to the next heading
+               (e.g. Recall's subject headers over their note cards)
+     all     : optional function(open, screenEl) run after Collapse all / Expand all (apps whose
+               rows open one by one, e.g. open every note)
+     count   : optional function(screenEl) → how many such rows the app has (counts toward min), for
+               apps that already fold their own rows and only need the bar
+     key     : optional function(sectionEl, headerEl) → name to remember it by (default: its id, else
+               the header's text with numbers blanked)
+     bar     : selector inside a screen to put the bar AFTER (first match); null = top of the screen;
+               'none' = no bar on this app
+     min     : fewest sections before the bar shows (default 2)
+     lang    : 'th' | 'en'
+   The runtime only sets attributes on the app's own elements (data-fold on a section,
+   data-fold-head on its header) and draws the chevron with CSS, so frameworks that own the DOM
+   (React, innerHTML templates) keep working; the bar is the one element it adds. */
+(function () {
+  if (window.FOLD) return;
+  var R = window.FOLD_RULES || {};
+  var TH = R.lang === 'th';
+  var T = TH ? { close: 'ย่อทั้งหมด', open: 'ขยายทั้งหมด' } : { close: 'Collapse all', open: 'Expand all' };
+  var LS = 'fold:' + location.pathname;
+  var CARDS = R.cards || [];
+  var ALLSEL = CARDS.map(function (c) { return c.sel; }).join(',');
+  var MIN = R.min || 2;
+  var GSEL = R.groups || '';
+
+  function load() { try { return JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(LS, JSON.stringify(s)); } catch (e) {} }
+  function screens() { return R.screens ? [].slice.call(document.querySelectorAll(R.screens)) : [document.body]; }
+  function skey(sc) { return (R.skey && R.skey(sc)) || sc.id || 'main'; }
+  function headOf(card, rule) {
+    if (card.tagName === 'DETAILS') return null;
+    var h = card.querySelector(rule.head || ':scope > :first-child');
+    return h && h.parentElement === card ? h : null;
+  }
+  function ruleOf(card) { for (var i = 0; i < CARDS.length; i++) if (card.matches(CARDS[i].sel)) return CARDS[i]; return null; }
+  function sections(sc) {
+    var out = !ALLSEL ? [] : [].slice.call(sc.querySelectorAll(ALLSEL)).filter(function (c) {
+      var up = c.parentElement && c.parentElement.closest(ALLSEL);
+      return !(up && sc.contains(up)) && (c.tagName === 'DETAILS' || headOf(c, ruleOf(c)));
+    });
+    return GSEL ? out.concat([].slice.call(sc.querySelectorAll(GSEL))) : out;
+  }
+  var isGroup = function (el) { return !!GSEL && el.matches(GSEL); };
+  function groupBody(h, closed) {   // hide / show the siblings up to the next heading
+    for (var n = h.nextElementSibling; n && !n.matches(GSEL); n = n.nextElementSibling) {
+      if (closed && !n.hasAttribute('data-fold-hidden')) n.setAttribute('data-fold-hidden', '');
+      else if (!closed && n.hasAttribute('data-fold-hidden')) n.removeAttribute('data-fold-hidden');
+    }
+  }
+  function cardKey(card, h) {
+    if (R.key) { try { var k = R.key(card, h); if (k) return String(k).slice(0, 60); } catch (e) {} }
+    if (card.id) return '#' + card.id;
+    return (h.textContent || '').replace(/[\d,.]+/g, '#').replace(/\s+/g, ' ').trim().slice(0, 60);
+  }
+  function isClosed(k, key) { var v = load()[k] || {}; return v.cards && key in v.cards ? !!v.cards[key] : !!v.all; }
+  function setClosed(card, h, closed) {
+    if ((card.getAttribute('data-fold') === 'closed') !== closed) card.setAttribute('data-fold', closed ? 'closed' : 'open');
+    else if (!card.hasAttribute('data-fold')) card.setAttribute('data-fold', 'open');
+    if (h.getAttribute('aria-expanded') !== String(!closed)) h.setAttribute('aria-expanded', String(!closed));
+    if (card === h && isGroup(h)) groupBody(h, closed);
+  }
+  function headFor(card) { return isGroup(card) ? card : headOf(card, ruleOf(card)); }
+
+  function apply() {
+    screens().forEach(function (sc) {
+      var k = skey(sc), list = sections(sc);
+      list.forEach(function (card) {
+        if (card.tagName === 'DETAILS') return;
+        var h = headFor(card);
+        if (isGroup(h)) { if (h.hasAttribute('data-fold-head')) groupBody(h, h.getAttribute('data-fold') === 'closed'); }
+        if (!h.hasAttribute('data-fold-head')) {
+          var key = cardKey(card, h);
+          h.setAttribute('data-fold-head', key);
+          h.setAttribute('role', 'button');
+          h.tabIndex = 0;
+          var was = card.getAttribute('data-fold');   // the app redrew the header: keep its state
+          setClosed(card, h, was ? was === 'closed' : isClosed(k, key));
+        }
+      });
+      var extra = 0; if (R.count) { try { extra = R.count(sc) || 0; } catch (e) {} }
+      // count what is on screen: a hidden page or sub-tab gets no bar (re-checked after every tap)
+      var shown = list.filter(function (c) { return c.getClientRects().length; }).length;
+      paintBar(sc, shown + extra);
+    });
+  }
+  function paintBar(sc, n) {
+    if (R.bar === 'none') return;
+    var bar = null, kids = sc.querySelectorAll('.fold-bar');
+    for (var i = 0; i < kids.length; i++) if (kids[i].closest(R.screens || 'body') === sc) { bar = kids[i]; break; }
+    if (n < MIN) { if (bar) bar.remove(); return; }
+    if (bar) return;
+    bar = document.createElement('div');
+    bar.className = 'fold-bar';
+    bar.innerHTML = '<button type="button" class="fold-btn" data-fold-all="close"><i class="fold-ic up"></i>' + T.close + '</button>' +
+      '<button type="button" class="fold-btn" data-fold-all="open"><i class="fold-ic"></i>' + T.open + '</button>';
+    var after = R.bar ? sc.querySelector(R.bar) : null;
+    if (after) after.after(bar); else sc.prepend(bar);
+  }
+  function screenOf(el) { var s = screens(); for (var i = 0; i < s.length; i++) if (s[i].contains(el)) return s[i]; return null; }
+  function foldAll(sc, open) {
+    var s = load(); s[skey(sc)] = { all: !open, cards: {} }; save(s);
+    sections(sc).forEach(function (card) {
+      if (card.tagName === 'DETAILS') { card.open = open; return; }
+      setClosed(card, headFor(card), !open);
+    });
+    if (R.all) { try { R.all(open, sc); } catch (e) { console.warn('fold all', e); } apply(); }
+  }
+  function toggle(h) {
+    var card = isGroup(h) ? h : h.parentElement, sc = screenOf(card);
+    var closed = card.getAttribute('data-fold') !== 'closed';
+    setClosed(card, h, closed);
+    if (!sc) return;
+    var s = load(), k = skey(sc), v = s[k] = s[k] || {};
+    v.cards = v.cards || {};
+    var key = h.getAttribute('data-fold-head');
+    if (closed === !!v.all) delete v.cards[key]; else v.cards[key] = closed;
+    save(s);
+  }
+
+  document.addEventListener('click', function (e) {
+    var all = e.target.closest && e.target.closest('[data-fold-all]');
+    if (all) { var sc = screenOf(all); if (sc) foldAll(sc, all.getAttribute('data-fold-all') === 'open'); return; }
+    var h = e.target.closest && e.target.closest('[data-fold-head]');
+    if (!h || e.target.closest('a,button,input,select,textarea,label,summary,[contenteditable],[data-nofold]')) return;
+    toggle(h);
+  });
+  document.addEventListener('keydown', function (e) {
+    var h = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && h && h.hasAttribute && h.hasAttribute('data-fold-head')) { e.preventDefault(); toggle(h); }
+  });
+
+  var queued = false;
+  function soon() { if (queued) return; queued = true; Promise.resolve().then(function () { queued = false; apply(); }); }
+  function start() {
+    apply();
+    new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+    // tabs that only flip a class (no DOM change) → look again once the app has switched
+    var later = function () { setTimeout(apply, 60); };
+    document.addEventListener('click', later, true);
+    addEventListener('hashchange', later); addEventListener('popstate', later);
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  window.FOLD = { apply: apply, foldAll: foldAll, rules: R };
+})();
+</script>
+<!-- fold:end -->
 </body>
 </html>
