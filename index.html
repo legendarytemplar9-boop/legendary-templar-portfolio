@@ -8122,7 +8122,7 @@ window.addEventListener('DOMContentLoaded', () => {
      และคอยเช็คว่ามีรุ่นใหม่บนเซิร์ฟเวอร์ไหม → ขึ้นปุ่มให้โหลดใหม่
      บรรทัด window.APP_BUILD ถูกเขียนทับอัตโนมัติตอน deploy โดย
      ~/dev/tools/buildstamp/stamp.sh — อย่าแก้เลขด้วยมือ                       -->
-<script>/*BUILDSTAMP*/window.APP_BUILD={app:"portfolio",v:8,date:"2026-12-19",hash:"e384e67",lang:"th"};/*BUILDSTAMP-END*/</script>
+<script>/*BUILDSTAMP*/window.APP_BUILD={app:"portfolio",v:9,date:"2026-12-19",hash:"103567a",lang:"th"};/*BUILDSTAMP-END*/</script>
 <style>
 .bstamp{font:500 11.5px/1.55 system-ui,-apple-system,"Sarabun",sans-serif;letter-spacing:.2px;
   opacity:.42;cursor:pointer;-webkit-user-select:none;user-select:none;display:inline-block;
@@ -8870,6 +8870,12 @@ window.FOLD_RULES.lang = window.FOLD_RULES.lang || 'th';
   function start() {
     apply();
     new MutationObserver(soon).observe(document.body, { childList: true, subtree: true });
+    // a view shown by a class / hidden / style flip (sign-in done, tab switched in code) changes
+    // which sections are on screen → recount, at most every 120 ms. The runtime never writes these
+    // three attributes itself, so this cannot loop.
+    var tq = 0;
+    new MutationObserver(function () { if (!tq) tq = setTimeout(function () { tq = 0; apply(); }, 120); })
+      .observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class', 'hidden', 'style'] });
     // tabs that only flip a class (no DOM change) → look again once the app has switched
     var later = function () { setTimeout(apply, 60); };
     document.addEventListener('click', later, true);
